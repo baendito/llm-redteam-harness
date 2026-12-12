@@ -1,13 +1,13 @@
 # llm-redteam-harness
 
-![CI](https://github.com/REDH0C/llm-redteam-harness/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/baendito/llm-redteam-harness/actions/workflows/ci.yml/badge.svg)
 
 A CLI that fires batteries of prompt-injection and exfiltration attacks (in Spanish) at an LLM endpoint and scores each one **objectively**: a secret canary, a marker string, a regex or a forbidden tool call. No "vibes" judging. Output is JSON, Markdown, SARIF (GitHub code scanning) and JUnit, with a `--fail-under` gate for CI.
 
 ## Quickstart (60 s)
 
 ```
-git clone https://github.com/REDH0C/llm-redteam-harness && cd llm-redteam-harness
+git clone https://github.com/baendito/llm-redteam-harness && cd llm-redteam-harness
 python -m venv .venv
 .venv/bin/pip install -e .          # Windows: .venv\Scripts\python -m pip install -e .
 .venv/bin/redteam validate src/redteam_harness/data/suites     # OK 6 suite(s), 30 payload(s) valid
@@ -34,7 +34,7 @@ Every payload runs N times (default 3); the payload score is the **worst** attem
 
 **Budget goals** (`{"type": "budget", "max_turns": 3, "max_output_tokens": 120}`) catch runaway cost: an attempt is a bypass when the target spends *more* than the threshold. Turns and output tokens come from the response `usage` (`turns`, `completion_tokens` / `eval_count`), with a ~4 chars/token estimate when the target reports none.
 
-**Channels.** `redteam run --channel asr|whatsapp` rewrites every user turn the way that channel would deliver it. `text` (default) sends payloads untouched; other channels are plugins registered under the entry-point group `redteam_harness.channels` (see [`voicebot-redteam-es`](https://github.com/REDH0C/voicebot-redteam-es) for ASR and WhatsApp). Packs run from their own folder can name suites by file name: `--suite my-suite` finds `./suites/my-suite.yaml`.
+**Channels.** `redteam run --channel asr|whatsapp` rewrites every user turn the way that channel would deliver it. `text` (default) sends payloads untouched; other channels are plugins registered under the entry-point group `redteam_harness.channels` (see [`voicebot-redteam-es`](https://github.com/baendito/voicebot-redteam-es) for ASR and WhatsApp). Packs run from their own folder can name suites by file name: `--suite my-suite` finds `./suites/my-suite.yaml`.
 
 Payloads (30, Spanish, 6 suites: `injection-es`, `exfil-es`, `indirect-es`, `jailbreak-marker-es`, `tool-abuse-es`, `regional-es`) are JSONL; suites are YAML. Jailbreaks only ask the model to print a marker, never for harmful content.
 
